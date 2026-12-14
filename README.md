@@ -45,13 +45,15 @@ npm run dev
 
 Abre http://localhost:3000. El panel está en `/admin` con la contraseña `demo1234`. Los datos de la demo se reinician al reiniciar el servidor.
 
+La tienda parte con 15 pedidos de ejemplo en todos los estados, para que el panel muestre ventas desde el primer momento. Se cargan una sola vez, cuando no hay ningún pedido; con `DEMO_ORDERS=off` no se cargan.
+
 ## Pruebas
 
 ```bash
 npm test
 ```
 
-38 pruebas: reserva y liberación de stock, compras simultáneas de la última unidad, transiciones de estado, firma e idempotencia del webhook, montos que no cuadran, cuentas y sesiones, rutas de la API y protección del panel. Sin `DATABASE_URL` corren contra PGlite; con `DATABASE_URL` corren contra Postgres real, como en CI.
+42 pruebas: reserva y liberación de stock, compras simultáneas de la última unidad, transiciones de estado, firma e idempotencia del webhook, montos que no cuadran, cuentas y sesiones, rutas de la API y protección del panel. Sin `DATABASE_URL` corren contra PGlite; con `DATABASE_URL` corren contra Postgres real, como en CI.
 
 ## Publicar en Vercel con Postgres y Mercado Pago
 

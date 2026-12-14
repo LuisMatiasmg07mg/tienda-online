@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import postgres from "postgres";
 import { PRODUCTS } from "./catalog-data";
+import { seedDemoOrders } from "./demo-orders";
 
 /** Lo mínimo que la app necesita de una base de datos. Lo cumplen Postgres real y PGlite (Postgres en WebAssembly). */
 export interface Db {
@@ -67,9 +68,9 @@ const globalForDb = globalThis as unknown as { db?: Promise<Db> };
 export function getDb(): Promise<Db> {
   globalForDb.db ??= (async () => {
     const url = process.env.DATABASE_URL;
-    if (!url) return createMemoryDb();
-    const db = createPostgresDb(url);
+    const db = url ? createPostgresDb(url) : await createMemoryDb();
     await seedProducts(db);
+    await seedDemoOrders(db);
     return db;
   })().catch((err) => { globalForDb.db = undefined; throw err; });
   return globalForDb.db;
